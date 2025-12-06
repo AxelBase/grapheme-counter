@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AxelBase – Grapheme Cluster Counter</title>
+  <link rel="icon" href="../../AxelLab-Logo.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Free online tool to count grapheme clusters (real characters) in Unicode text." />
+  
+		<link href="../../_app/immutable/assets/0.OhXOIGUs.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/10.DqygbFBH.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DMj9_uhD.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CLTPFAlH.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/lKcW3EiQ.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DFeatAc_.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/C68_npVL.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.Bkm92gN3.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DXrawfNc.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CF4Skved.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Dk-GPq9l.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.oEw0GdIQ.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/nz0ltaEm.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BqMnMpNi.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CoXyRncj.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BqGoMMoo.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/10.DoKj1v-v.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DwIhIMA9.js"><!--q8x3kg--><meta name="description" content="The story of Intl.Segmenter — how browsers finally learned to count characters the way humans do."/> <meta property="og:title" content="How Modern Browsers Count Characters Correctly"/> <meta property="og:description" content="From string.length to Intl.Segmenter: the evolution of accurate text measurement in web browsers."/> <meta property="og:url" content="../../blog/posts/post6"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>How Modern Browsers Count Characters Correctly | Grapheme Counter Blog</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body data-bs-theme="light">
+  <div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100 svelte-12qhfyh" style="pointer-events: none; z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm svelte-12qhfyh" style="pointer-events: auto; max-width: 1320px;"><div class="d-flex align-items-center gap-3 svelte-12qhfyh"><a href="../../" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-brand-logo svelte-12qhfyh"/> <span class="fw-bold fs-5 brand-text svelte-12qhfyh">AxelBase</span></a> <div class="position-relative ms-2 ms-md-3 svelte-12qhfyh"><button class="btn btn-coffee d-flex align-items-center gap-2 svelte-12qhfyh"><i class="bi bi-cup-hot-fill coffee-icon svelte-12qhfyh"></i> <span class="d-none d-sm-inline svelte-12qhfyh">Buy me a coffee</span></button> <!--[!--><!--]--></div></div> <div class="d-flex align-items-center gap-2 svelte-12qhfyh"><ul class="nav d-none d-lg-flex align-items-center gap-1 m-0 svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../blog">Blog</a></li></ul> <button class="btn btn-theme-toggle ms-2 svelte-12qhfyh" aria-label="Toggle Dark Mode"><!--[!--><i class="bi bi-sun-fill text-warning svelte-12qhfyh"></i><!--]--></button> <button class="btn d-lg-none border-0 svelte-12qhfyh" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-label="Toggle navigation menu"><i class="bi bi-grid-fill fs-3 svelte-12qhfyh" style="color: var(--ocean-primary);"></i></button></div></nav></header> <main class="container py-4 svelte-12qhfyh" style="margin-top: 80px;"><!--[--><!----><div class="container fade-in post-layout svelte-q8x3kg"><div class="breadcrumbs svelte-q8x3kg"><a href="../../blog" class="svelte-q8x3kg">Blog</a> <span>/</span> <p class="svelte-q8x3kg">How Modern Browsers Count Characters Correctly</p></div> <article class="prose svelte-q8x3kg"><h1 class="svelte-q8x3kg">How Modern Browsers Count Characters Correctly</h1> <p class="post-meta svelte-q8x3kg">Published: December 6, 2025</p> <p class="svelte-q8x3kg">For decades, web developers had no reliable way to count visible characters in Unicode text. They used string.length and accepted its limitations. Then, in 2021, everything changed: browsers shipped Intl.Segmenter, the first standardized API that correctly implements Unicode grapheme cluster boundaries.</p> <p class="svelte-q8x3kg">This wasn’t a small improvement — it was a revolution. For the first time, web applications could ask the browser: “How many characters does the user actually see?” and get the right answer every time, regardless of language, script, or emoji complexity. The Segmenter API follows Unicode Standard Annex #29 to the letter, handling combining marks, ZWJ sequences, flags, and every edge case defined by the consortium.</p> <h2 class="svelte-q8x3kg">From Hack to Standard</h2> <p class="svelte-q8x3kg">Before Segmenter, developers wrote complex regular expressions or used third-party libraries that only worked some of the time. These solutions were fragile, slow, and often wrong with new emojis. With Intl.Segmenter, the correct behavior is built in, fast, and universally available in modern browsers.</p> <h3 class="svelte-q8x3kg">What Changed Under the Hood</h3> <p class="svelte-q8x3kg">Modern text layout engines already needed grapheme cluster information for cursor movement, text selection, and line breaking, and deletion behavior. By exposing this knowledge through a simple API, browsers made it possible for JavaScript to match native platform behavior exactly — no more guessing, no more hacks.</p> <h3 class="svelte-q8x3kg">Adoption and Future</h3> <p class="svelte-q8x3kg">Today, over 95% of web users have access to Intl.Segmenter. Forward-thinking platforms have already switched. Messaging apps, social networks, and content tools that adopt it immediately gain accuracy and inclusivity advantages over competitors still using outdated methods.</p> <h2 class="svelte-q8x3kg">The Result</h2> <p class="svelte-q8x3kg">We have finally reached the point where “character count” means the same thing to users and computers. The web has caught up with human writing. Tools that use Intl.Segmenter — like this one — are not just more accurate; they represent the new standard for text handling on the internet.</p> <p class="italic-note svelte-q8x3kg">The era of wrong character counting is over. Welcome to the future.</p></article></div><!----><!--]--></main> <footer class="glass border-top py-3 mt-auto svelte-12qhfyh"><div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted svelte-12qhfyh"><span class="svelte-12qhfyh">© 2025 AxelBase Grapheme Cluster Counter</span> <div class="d-flex gap-3 mt-2 mt-sm-0 svelte-12qhfyh"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="../../terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_ycfu8t = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/grapheme-counter"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DMj9_uhD.js"),
+						import("../../_app/immutable/entry/app.Bkm92gN3.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 10],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

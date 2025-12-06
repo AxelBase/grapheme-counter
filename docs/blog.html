@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AxelBase – Grapheme Cluster Counter</title>
+  <link rel="icon" href="./AxelLab-Logo.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Free online tool to count grapheme clusters (real characters) in Unicode text." />
+  
+		<link href="./_app/immutable/assets/0.OhXOIGUs.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/4.qeuUscIt.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.DMj9_uhD.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CLTPFAlH.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/lKcW3EiQ.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DFeatAc_.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/C68_npVL.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.Bkm92gN3.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DXrawfNc.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CF4Skved.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Dk-GPq9l.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/0.oEw0GdIQ.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/nz0ltaEm.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BqMnMpNi.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CoXyRncj.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BqGoMMoo.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/4.BA-rxQZ-.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DwIhIMA9.js"><!--u4k2t--><meta name="description" content="Deep dives into Unicode, grapheme clusters, emoji composition, and why accurate character counting matters in modern applications."/><!----><title>Blog | Grapheme Cluster Counter Insights</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body data-bs-theme="light">
+  <div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100 svelte-12qhfyh" style="pointer-events: none; z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm svelte-12qhfyh" style="pointer-events: auto; max-width: 1320px;"><div class="d-flex align-items-center gap-3 svelte-12qhfyh"><a href="./" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><img src="./AxelLab-Logo.ico" alt="Logo" class="navbar-brand-logo svelte-12qhfyh"/> <span class="fw-bold fs-5 brand-text svelte-12qhfyh">AxelBase</span></a> <div class="position-relative ms-2 ms-md-3 svelte-12qhfyh"><button class="btn btn-coffee d-flex align-items-center gap-2 svelte-12qhfyh"><i class="bi bi-cup-hot-fill coffee-icon svelte-12qhfyh"></i> <span class="d-none d-sm-inline svelte-12qhfyh">Buy me a coffee</span></button> <!--[!--><!--]--></div></div> <div class="d-flex align-items-center gap-2 svelte-12qhfyh"><ul class="nav d-none d-lg-flex align-items-center gap-1 m-0 svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./blog">Blog</a></li></ul> <button class="btn btn-theme-toggle ms-2 svelte-12qhfyh" aria-label="Toggle Dark Mode"><!--[!--><i class="bi bi-sun-fill text-warning svelte-12qhfyh"></i><!--]--></button> <button class="btn d-lg-none border-0 svelte-12qhfyh" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-label="Toggle navigation menu"><i class="bi bi-grid-fill fs-3 svelte-12qhfyh" style="color: var(--ocean-primary);"></i></button></div></nav></header> <main class="container py-4 svelte-12qhfyh" style="margin-top: 80px;"><!--[--><!----><div class="container py-5 blog-index svelte-u4k2t"><header class="text-center mb-5"><h1 class="display-4 fw-bold mb-4 text-gradient">Blog: Unicode &amp; Real Character Counting</h1> <p class="lead text-muted col-lg-8 mx-auto">Technical articles explaining how modern text really works — from combining marks and ZWJ sequences to flag emojis and skin tone modifiers.
+      Everything you need to understand why this tool shows the <em>correct</em> numbers.</p></header> <div class="posts-grid svelte-u4k2t"><!--[--><a href="./blog/posts/post1" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">What Are Grapheme Clusters and Why Do They Matter?</h2> <p class="text-muted flex-grow-1 small">Understanding the difference between code points, UTF-16 units, and what humans actually perceive as a single character.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post2" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">Why JavaScript string.length Lies to You</h2> <p class="text-muted flex-grow-1 small">How emojis, flags, and combining marks break the classic .length property — and why it’s not a bug.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post3" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">The Truth About the Family Emoji</h2> <p class="text-muted flex-grow-1 small">Why "man-woman-girl-boy" is 7 code points (not 8) and 11 UTF-16 units (not 20) — the real Unicode rules explained.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post4" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">Flags, Skin Tones, and ZWJ Sequences</h2> <p class="text-muted flex-grow-1 small">How regional indicator symbols, Fitzpatrick modifiers, and Zero Width Joiners create single visible characters from multiple code points.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post5" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">Grapheme Clusters vs Code Points vs Bytes</h2> <p class="text-muted flex-grow-1 small">A complete comparison: when to use each metric for validation, storage limits, display, and API constraints.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post6" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">How Modern Browsers Count Characters Correctly</h2> <p class="text-muted flex-grow-1 small">The role of Intl.Segmenter and why it’s now the gold standard for accurate text length in Unicode.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><a href="./blog/posts/post7" class="glass-card post-card h-100 text-decoration-none border-0 shadow-sm svelte-u4k2t"><div class="card-body d-flex flex-column svelte-u4k2t"><h2 class="h5 fw-bold text-primary mb-3">Common Myths in Character Counting</h2> <p class="text-muted flex-grow-1 small">Debunking outdated tools and blog posts that still report incorrect counts for complex emojis and text.</p> <span class="read-more mt-3 text-primary fw-semibold svelte-u4k2t">Read article →</span></div></a><!--]--></div></div><!----><!--]--></main> <footer class="glass border-top py-3 mt-auto svelte-12qhfyh"><div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted svelte-12qhfyh"><span class="svelte-12qhfyh">© 2025 AxelBase Grapheme Cluster Counter</span> <div class="d-flex gap-3 mt-2 mt-sm-0 svelte-12qhfyh"><a href="./privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="./terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_ycfu8t = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/grapheme-counter"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.DMj9_uhD.js"),
+						import("./_app/immutable/entry/app.Bkm92gN3.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

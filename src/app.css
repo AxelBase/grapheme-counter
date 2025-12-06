@@ -1,0 +1,180 @@
+/* src/app.css */
+
+/* --- Variables --- */
+:root {
+  /* Core Ocean Theme - Light Mode */
+  --ocean-primary: #1D334A;
+  --ocean-accent: #2980b9; 
+  --ocean-accent-hover: #3498db;
+  
+  --primary-bg: #f4f9fc;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px 0 rgba(29, 51, 74, 0.1);
+  
+  --color-text-main: #1D334A;
+  --color-text-muted: #546e7a;
+  
+  --input-bg: rgba(255, 255, 255, 0.8);
+  
+  /* Animated Blob Colors */
+  --blob-color-1: #d6eaf8;
+  --blob-color-2: #a9cce3;
+
+  --radius-lg: 24px;
+}
+
+/* --- Dark Mode Overrides --- */
+[data-bs-theme="dark"] {
+  --primary-bg: #0b1622; /* Very deep ocean */
+  --glass-bg: rgba(29, 51, 74, 0.6); /* Ocean Blue Glass */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  
+  --color-text-main: #eef5fa;
+  --color-text-muted: #aab7c4;
+  
+  --ocean-accent: #5dade2; /* Lighter blue for dark mode visibility */
+  --ocean-accent-hover: #85c1e9;
+  
+  --input-bg: rgba(13, 23, 33, 0.5);
+  
+  --blob-color-1: #152838;
+  --blob-color-2: #1a354b;
+}
+
+/* --- Global & Reset --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+/* --- Animated Background Blobs --- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: floatBlob 20s infinite alternate ease-in-out;
+  transition: background-color 0.5s ease;
+}
+
+body::before {
+  background: var(--blob-color-1);
+  top: -20%;
+  left: -20%;
+}
+
+body::after {
+  background: var(--blob-color-2);
+  bottom: -20%;
+  right: -20%;
+  animation-delay: -10s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass, .glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-text-main);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: var(--ocean-accent);
+}
+
+/* --- Form Elements --- */
+textarea, .form-control {
+  background-color: var(--input-bg) !important;
+  border: 2px solid var(--glass-border) !important;
+  color: var(--color-text-main) !important;
+  border-radius: 20px !important;
+  padding: 1rem !important;
+  transition: all 0.3s ease;
+}
+
+textarea:focus, .form-control:focus {
+  background-color: var(--input-bg) !important;
+  box-shadow: 0 0 0 4px rgba(41, 128, 185, 0.2) !important;
+  border-color: var(--ocean-accent) !important;
+  transform: translateY(-2px);
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-text-main);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-text-main), var(--ocean-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-text-main);
+}
+
+/* --- Buttons --- */
+.btn {
+  border-radius: 50px !important;
+  transition: all 0.3s ease !important;
+  font-weight: 600;
+}
+
+.btn-ocean {
+  background-color: var(--ocean-primary);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(29, 51, 74, 0.3);
+}
+
+.btn-ocean:hover {
+  background-color: var(--ocean-accent);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(29, 51, 74, 0.4);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--ocean-primary);
+  border-radius: 10px;
+  border: 2px solid var(--primary-bg);
+}
