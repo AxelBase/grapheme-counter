@@ -4,9 +4,7 @@
   import { slide } from 'svelte/transition';
   import { onMount } from 'svelte';
 
-  // --- Buy Me A Coffee Logic ---
-  const paypalUsername = 'AxelLab427'; 
-  const donationAmounts = [1, 3, 5, 10];
+  // --- Buy Me A Coffee + Bitcoin Logic ---
   let isDropdownOpen = false;
 
   function toggleDropdown() { isDropdownOpen = !isDropdownOpen; }
@@ -34,10 +32,9 @@
   }
 
   onMount(() => {
-    // Check system preference or default to light
+    // Optional: auto-detect system dark mode preference
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-       // Optional: Uncomment next line if you want to auto-detect dark mode
-       // toggleTheme(); 
+      // toggleTheme(); // uncomment if you want auto dark mode
     }
   });
 </script>
@@ -53,19 +50,62 @@
       </a>
 
       <div class="position-relative ms-2 ms-md-3" use:clickOutside on:click_outside={closeDropdown}>
-        <button class="btn btn-coffee d-flex align-items-center gap-2" on:click={toggleDropdown}>
+        <button
+          class="bmac-button d-flex align-items-center gap-2 text-white border-0 px-4 py-2 rounded-pill shadow-sm"
+          on:click={toggleDropdown}
+          aria-label="Support options"
+        >
           <i class="bi bi-cup-hot-fill coffee-icon"></i>
-          <span class="d-none d-sm-inline">Buy me a coffee</span>
+          <span class="d-none d-sm-inline fw-semibold">Buy me a Coffee</span>
         </button>
 
         {#if isDropdownOpen}
-          <div class="dropdown-menu-custom glass" transition:slide={{ duration: 300 }}>
-            {#each donationAmounts as amount}
-              <a href="https://paypal.me/{paypalUsername}/{amount}" target="_blank" rel="noopener noreferrer" 
-                 on:click={closeDropdown} class="donation-link">
-                ${amount}
-              </a>
-            {/each}
+          <div 
+            class="bmac-dropdown glass mt-2" 
+            transition:slide={{ duration: 300 }}
+          >
+            <a 
+              href="https://buymeacoffee.com/axelbase" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$3</span> One Coffee
+            </a>
+            <a 
+              href="https://buymeacoffee.com/axelbase" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$5</span> Two Coffees
+            </a>
+            <a 
+              href="https://buymeacoffee.com/axelbase" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$10</span> Three Coffees
+            </a>
+
+            <a 
+              href="https://buymeacoffee.com/axelbase" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              on:click={closeDropdown}
+              class="custom-amount"
+            >
+              Custom Amount
+            </a>
+
+            <a
+              href="bitcoin:bc1q3p0e6vt492m4w4fpz5m2cl4zcfuqqkgaj6myc9?label=AxelBase&message=Buy%20me%20a%20coffee"
+              on:click={closeDropdown}
+              class="custom-amount"
+            >
+              Buy via Crypto (Bitcoin)
+            </a>
           </div>
         {/if}
       </div>
@@ -87,10 +127,10 @@
         {/if}
       </button>
 
-      <button 
-        class="btn d-lg-none border-0" 
-        type="button" 
-        data-bs-toggle="collapse" 
+      <button
+        class="btn d-lg-none border-0"
+        type="button"
+        data-bs-toggle="collapse"
         data-bs-target="#mobileNav"
         aria-label="Toggle navigation menu"
       >
@@ -106,7 +146,7 @@
 
 <footer class="glass border-top py-3 mt-auto">
   <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted">
-    <span>&copy; {new Date().getFullYear()} AxelBase Grapheme Cluster Counter</span>
+    <span>© {new Date().getFullYear()} AxelBase Grapheme Cluster Counter</span>
     <div class="d-flex gap-3 mt-2 mt-sm-0">
       <a href="{base}/privacy" class="footer-link">Privacy</a>
       <a href="{base}/terms" class="footer-link">Terms</a>
@@ -126,15 +166,70 @@
   .nav-link-custom::after { content: ''; position: absolute; width: 0; height: 3px; bottom: 0; left: 50%; background-color: var(--ocean-accent); transition: all 0.3s ease; transform: translateX(-50%); border-radius: 2px; }
   .nav-link-custom:hover::after { width: 60%; }
 
-  /* Coffee Button */
-  .btn-coffee { background: linear-gradient(135deg, #FFD700, #ffb300); color: #1D334A; font-weight: 700; border: none; padding: 0.4rem 1.2rem; box-shadow: 0 4px 10px rgba(255,215,0,0.3); border-radius: 50px; }
-  .btn-coffee:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(255,215,0,0.5); }
-  .coffee-icon { animation: steam 3s infinite ease-out; }
-  
-  /* Dropdown */
-  .dropdown-menu-custom { position: absolute; top: 120%; left: 0; min-width: 120px; padding: 0.5rem; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; }
-  .donation-link { padding: 8px; text-align: center; border-radius: 10px; font-weight: bold; color: var(--ocean-primary); transition: background 0.2s; }
-  .donation-link:hover { background: rgba(255,255,255,0.5); color: var(--ocean-accent); }
+  /* === Buy Me a Coffee Button & Dropdown (from File 1 - adapted) === */
+  .bmac-button {
+    background: var(--ocean-primary);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(29, 51, 74, 0.3);
+  }
+
+  .bmac-button:hover {
+    background: var(--ocean-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(29, 51, 74, 0.4);
+  }
+
+  .coffee-icon {
+    animation: steam 3s infinite ease-out;
+  }
+
+  .bmac-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 240px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    z-index: 1000;
+  }
+
+  .bmac-dropdown a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    color: var(--color-text-main);
+    text-decoration: none;
+    font-size: 0.98rem;
+    transition: all 0.2s ease;
+  }
+
+  .bmac-dropdown a:hover {
+    background: rgba(41, 128, 185, 0.15);
+    color: var(--ocean-accent);
+    padding-left: 28px;
+  }
+
+  .bmac-dropdown .amount {
+    font-weight: 700;
+    color: var(--ocean-accent);
+    font-size: 1.1rem;
+  }
+
+  .bmac-dropdown .custom-amount {
+    font-weight: 600;
+    color: var(--ocean-accent);
+    border-top: 1px solid var(--glass-border);
+    justify-content: center !important;
+  }
 
   /* Theme Toggle */
   .btn-theme-toggle {
@@ -147,5 +242,9 @@
   .footer-link { color: var(--color-text-muted); transition: color 0.2s; }
   .footer-link:hover { color: var(--ocean-accent); }
 
-  @keyframes steam { 0% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 0; transform: translateY(-6px); } }
+  @keyframes steam { 
+    0% { opacity: 0; transform: translateY(0); } 
+    50% { opacity: 1; transform: translateY(-3px); } 
+    100% { opacity: 0; transform: translateY(-6px); } 
+  }
 </style>

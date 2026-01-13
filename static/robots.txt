@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://axelbase.github.io/grapheme-counter/sitemap.xml
+Sitemap: https://grapheme-counter.vercel.app/sitemap.xml
